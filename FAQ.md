@@ -1,5 +1,17 @@
 # FAQ
 
+## First steps
+
+### I want to start playing with this, how do I do that?
+
+If on Windows, with Visual Studio 2019, follow these simple steps:
+- clone the repo locally
+- enter the folder and run the `generate_projects.bat` script
+- in the `projects` folder, double-click `dagger.vs2019.sln` and open it in Visual Studio 2019
+- try building and running!
+
+If something seems off, look through this list, further down, in the `Visual Studio` section!
+
 ## Platform-related
 
 ### Can Dagger run on Windows XYZ?
