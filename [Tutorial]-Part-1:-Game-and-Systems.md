@@ -1,4 +1,4 @@
-# Entities, Components, and Systems
+# Game and Systems
 
 ## Game setup
 
