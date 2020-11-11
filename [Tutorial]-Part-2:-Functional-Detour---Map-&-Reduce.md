@@ -71,11 +71,13 @@ We can notice that their type is almost the same (sans the template argument), a
 
 ```cpp
 
+
+//too long to keep retyping
 template<typename T>
 using Mapping = std::function<Sequence<T> (Sequence<T>)>
 
 template<typename T>
-Sequence<T> map(Mapping<T> fn_, Sequence<T> in_)
+Sequence<T> mapT(Mapping<T> fn_, Sequence<T> in_)
 {
   Sequence<T> out;
   for(auto i : in_) out.push(fn_(i));
@@ -97,26 +99,16 @@ map([](String n_){ return fmt::format("{}ing", n_); },
 
 > The standard algorithm that does exactly this is called `std::transform`! The regular functional programming name for this is `map`, and usually it is represented as taking a function `fn` and an array `{ a, b, c, d, ... z }` and returning another array `{ fn(a), fn(b), fn(c), fn(d), ..., fn(z) }` in turn **mapping** the function `fn` over the original array. From that standpoint, `transform` seems very vague and unintuitive.
 
-## Reduce
+We can take mapping a bit further still, by seeing that there's another kind of functions that we previously skipped, but that is undoubtedly similar. Imagine, for example, a function that takes in a sequence of words and returns a sequence of their lengths. Something like this seems like it should be mappable, but when we try, we see that our current `Mapping<T>` restricts us to use the same input and output type, which is not the case with our contender.
 
-We have seen that many functions can be written using the `map` construct above! Could we do this for **all** functions? Well, no. In short, the first problem appears when we realize that the `map` function always returns a sequence, and that sequence is always of the **same length** as the input. This tells us that something like filtering would be impossible (eg. give me only the even numbers from this array). To bridge that gap, we need to figure out what other function families there are, that aren't `map`! Let's turn our head to the extreme: what if we want to make a single value out of a sequence of values (something like a sequenced `sum`, `product`, etc).
-
-Let's look at some examples:
+> As an exercise for the reader, make `Mapping<T, R>` that is a `std::function` operating on functions that return a `Sequence<R>` and take a `Sequence<T>`. Use that type and write the `map` template function (based on `mapT`) that will work with the following example:
 
 ```cpp
-int sum(Sequence<int> in_)
-{
-  int result;
-  for(auto i : in_) result += in_;
-
-  return result;
-}
-
-String concat(Sequence<String> in_)
-{
-  String result;
-  for(auto i : in_) result = fmt::format("{}{}", result, in_);
- 
-  return result;
-}
+map([](String in_) { return in_.size(); }, { "work", "eat", "sleep"});  // expecting a Sequence<int> back with the values { 4, 3, 5 } 
 ```
+
+Now we have a full map that can on the fly turn one sequence into another while keeping some things invariant (unchanged). Invariants are useful, as they give us guarantees about our data. Mapped sequences, for example, guarantee that no matter what `fn_` we pass in, the output sequence will always... 
+
+> As an exercise, write the invariants you figure out in a private message in Discord. 
+
+More to come soon! 
