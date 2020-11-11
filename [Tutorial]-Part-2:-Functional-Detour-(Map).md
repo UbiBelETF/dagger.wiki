@@ -1,4 +1,4 @@
-# Functional Detour -- Map & Reduce
+# Functional Detour -- Map
 
 With the advent of lambda (nameless) functions in many mainstream languages, a lot of functional programming paradigms come to the foreground as well. While many of these are useful by themselves, there's still some terminology that's useful in the FP community that might be of use to us too, especially given how ECS is a very pure functional system.
 
@@ -97,8 +97,6 @@ map([](String n_){ return fmt::format("{}ing", n_); },
     { "work", "eat", "sleep" });                                     // => returns { "working", "eating", "sleeping" };
 ```
 
-> The standard algorithm that does exactly this is called `std::transform`! The regular functional programming name for this is `map`, and usually it is represented as taking a function `fn` and an array `{ a, b, c, d, ... z }` and returning another array `{ fn(a), fn(b), fn(c), fn(d), ..., fn(z) }` in turn **mapping** the function `fn` over the original array. From that standpoint, `transform` seems very vague and unintuitive.
-
 We can take mapping a bit further still, by seeing that there's another kind of functions that we previously skipped, but that is undoubtedly similar. Imagine, for example, a function that takes in a sequence of words and returns a sequence of their lengths. Something like this seems like it should be mappable, but when we try, we see that our current `Mapping<T>` restricts us to use the same input and output type, which is not the case with our contender.
 
 > As an exercise for the reader, make `Mapping<T, R>` that is a `std::function` operating on functions that return a `Sequence<R>` and take a `Sequence<T>`. Use that type and write the `map` template function (based on `mapT`) that will work with the following example:
@@ -110,5 +108,7 @@ map([](String in_) { return in_.size(); }, { "work", "eat", "sleep"});  // expec
 Now we have a full map that can on the fly turn one sequence into another while keeping some things invariant (unchanged). Invariants are useful, as they give us guarantees about our data. Mapped sequences, for example, guarantee that no matter what `fn_` we pass in, the output sequence will always... 
 
 > As an exercise, write the invariants you figure out in a private message in Discord. 
+
+> The standard algorithm that does exactly this is called `std::transform`! The regular functional programming name for this is `map`, and usually it is represented as taking a function `fn` and an array `{ a, b, c, d, ... z }` and returning another array `{ fn(a), fn(b), fn(c), fn(d), ..., fn(z) }` in turn **mapping** the function `fn` over the original array. From that standpoint, `transform` seems very vague and unintuitive.
 
 More to come soon! 
