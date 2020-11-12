@@ -74,13 +74,13 @@ We can notice that their type is almost the same (sans the template argument), a
 
 //too long to keep retyping
 template<typename T>
-using Mapping = std::function<Sequence<T> (Sequence<T>)>
+using Mapping = std::function<T(T)>; // any function T foo(T)
 
 template<typename T>
 Sequence<T> mapT(Mapping<T> fn_, Sequence<T> in_)
 {
   Sequence<T> out;
-  for(auto i : in_) out.push(fn_(i));
+  for(auto i : in_) out.push(fn_(i)); // apply fn_ to all inputs one by one
 
   return out;
 }
@@ -99,7 +99,7 @@ map([](String n_){ return fmt::format("{}ing", n_); },
 
 We can take mapping a bit further still, by seeing that there's another kind of functions that we previously skipped, but that is undoubtedly similar. Imagine, for example, a function that takes in a sequence of words and returns a sequence of their lengths. Something like this seems like it should be mappable, but when we try, we see that our current `Mapping<T>` restricts us to use the same input and output type, which is not the case with our contender.
 
-> As an exercise for the reader, make `Mapping<T, R>` that is a `std::function` operating on functions that return a `Sequence<R>` and take a `Sequence<T>`. Use that type and write the `map` template function (based on `mapT`) that will work with the following example:
+> As an exercise for the reader, make `Mapping<T, R>` that is a `std::function` operating on functions that return `R` and take a `T`. Use that type and write the `map` template function (based on `mapT`) that will work with the following example:
 
 ```cpp
 map([](String in_) { return in_.size(); }, { "work", "eat", "sleep"});  // expecting a Sequence<int> back with the values { 4, 3, 5 } 
