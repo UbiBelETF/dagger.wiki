@@ -196,3 +196,13 @@ Okay, that was a lot! So, what does this have to do with game development? Well,
 > You can actually fold different things, and not just sequences. You can actually fold any data structure that you know of, for different reasons. _Actually_, whenever you have an algorithm on a data structure, it's pretty much always a fold! Isn't that funny? They teach you all of these things, and then I come here and tell you they're all the same...
 
 > As an exercise to the reader, do you think we can implement `map` using `fold`?! Can we do the opposite? Write to me about it!
+
+## MapReduce
+
+As a gigantic point at the end, let's remember that we didn't just start talking about functional programming because it's cool, or because we need it. We started because of ECS. ECS is, by design, a functional framework. Our systems are functions, components are data, and the whole game is a map of those systems over that data! This is good for more than one reason, but one of them is the boon of having multiple vectors of parallelization open to us. One of those is similar to what you might find in big data research with (the aptly named) MapReduce. Here's a hello-world image of how to count the number of words found in a file using Hadoop, Apache's implementation of MapReduce:
+
+![](https://bigdatapath.files.wordpress.com/2018/04/12.png)
+
+By using an approach like this, something like counting the number of times a word appears in the file, which would usually look like a task that requires us to be aware of the **whole file** all the time, can be split into separate chunks. The question then becomes: can we do the same to our game? Can we dissolve it into parts and send it to different GPUs to render faster? Can we use this for cloud computing?
+
+> Send me your thoughts!
