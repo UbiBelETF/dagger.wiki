@@ -1,4 +1,4 @@
-# Functional Detour -- Map
+# Part 1: Map
 
 With the advent of lambda (nameless) functions in many mainstream languages, a lot of functional programming paradigms come to the foreground as well. While many of these are useful by themselves, there's still some terminology that's useful in the FP community that might be of use to us too, especially given how ECS is a very pure functional system.
 
