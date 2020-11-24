@@ -111,6 +111,7 @@ When you run this, the function should be triggered. The part where these loadin
 To parse files like these, we will use nothing but simple C++ faculties. We can just go ahead and read all the file using a simple loop.
 
 ```cpp
+// note: #include <ios>
 void TilemapSystem::OnLoadAsset(TilemapLoadRequest request_)
 {
     assert(request_.legend != nullptr);
@@ -121,15 +122,15 @@ void TilemapSystem::OnLoadAsset(TilemapLoadRequest request_)
     UInt32 x = 0, y = 0;
 
     // open input file
-    FileInputStream input{request_.path.string()};
+    FileInputStream input{request_.path};
 
     // read everything character by character without skipping whitespace (space, tab, newline)
-    while (input >> noskipws >> ch) {
+    while (input >> std::noskipws >> ch) {
       // do work here loading content! the rest of this tutorial will be talking about this!
     }
 
     // save the loaded tilemap into shared memory
-    Engine::Res<Tilemap>()[request_.path.filename().string()] = tilemap;
+    Engine::Res<Tilemap>()[request_.path.filename()] = tilemap;
 }
 ```
 
@@ -138,7 +139,7 @@ There's a couple of edgecases here to watch out for. We're starting parsing from
 ```cpp
     // cont'd
 
-    while (input >> noskipws >> ch) {
+    while (input >> std::noskipws >> ch) {
         if(ch == '\n')
         {
             // newline, go back to the start of the next line
@@ -151,7 +152,7 @@ There's a couple of edgecases here to watch out for. We're starting parsing from
 
             // call the function mapped under that key with the current coordinates
             // and save that entity into the tiles sequence in our tilemap
-            tilemap->tiles.push_back(request_.legend[ch](Engine::Registry(), x, y));
+            tilemap->tiles.push_back((request_.legend->at(ch))(Engine::Registry(), x, y));
         }
     }    
 ```
