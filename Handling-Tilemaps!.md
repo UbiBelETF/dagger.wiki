@@ -164,7 +164,7 @@ So how do we use this now?
 Well, somewhere in some `SetupWorld`-like method, we set up a mapping between characters and some useful functions. All of them have the same signature as our `TileProcessor`, ie. `std::function<Entity(Registry&, UInt32, UInt32)>`:
 
 ```cpp
-Entity CreateFloor(Registry reg_, UInt32 x_, UInt32 y_)
+Entity CreateFloor(Registry& reg_, UInt32 x_, UInt32 y_)
 {
     Entity entity = reg_.create();
     auto& sprite = reg_.emplace<Sprite>(entity);
@@ -172,7 +172,7 @@ Entity CreateFloor(Registry reg_, UInt32 x_, UInt32 y_)
     AssignSprite(sprite, "floor-tile");
 }
 
-Entity CreateWall(Registry reg_, UInt32 x_, UInt32 y_)
+Entity CreateWall(Registry& reg_, UInt32 x_, UInt32 y_)
 {
     Entity entity = reg_.create();
     auto& sprite = reg_.emplace<Sprite>(entity);
